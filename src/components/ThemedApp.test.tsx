@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import App from "./App";
+import { ThemedApp } from "./ThemedApp";
 
-describe("App", () => {
-  it("renders the portfolio page", () => {
-    render(<App />);
+describe("ThemedApp", () => {
+  it("renders the portfolio inside the MUI theme shell", () => {
+    render(<ThemedApp />);
 
     expect(
       screen.getByRole("main", { name: "Portfolio" }),

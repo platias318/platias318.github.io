@@ -1,3 +1,13 @@
+import { Box } from "@mui/material";
+
+import { portfolioPageStyles } from "./PortfolioPage.styles";
+
 export const PortfolioPage = () => {
-  return <main aria-label="Portfolio" />;
+  return (
+    <Box
+      component="main"
+      aria-label="Portfolio"
+      sx={portfolioPageStyles.root}
+    />
+  );
 };
