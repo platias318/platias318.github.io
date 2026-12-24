@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Κωνσταντίνος Πλατιάς · Full-Stack Software Engineer",
-    "description": "Χαρτοφυλάκιο του Κωνσταντίνου Πλατιά, Full-Stack Software Engineer — εφαρμογές full-stack web, εφαρμοσμένη έρευνα σε LLMs, mobile εφαρμογές και παιχνίδια."
+    "description": "Portfolio του Κωνσταντίνου Πλατιά, Full-Stack Software Engineer — full-stack web products, εφαρμοσμένη έρευνα σε LLMs, mobile εφαρμογές και παιχνίδια."
   },
   "Nav": {
     "label": "Κύρια πλοήγηση",
@@ -20,13 +20,13 @@
   },
   "Hero": {
     "eyebrow": "Full-Stack Software Engineer",
-    "headline": "Χτίζω full-stack λογισμικό από το interface μέχρι το data layer.",
-    "intro": "Full-Stack Software Engineer με πάνω από έναν χρόνο στην TeamViewer, όπου αναπτύσσω features σε React και TypeScript και υποστηρίζω C++ logic για έναν web-based client απομακρυσμένης σύνδεσης. Σχεδιάζω και υλοποιώ και δικά μου προϊόντα — από REST APIs και μοντέλα δεδομένων σε PostgreSQL μέχρι προσεγμένα front ends με Material UI.",
+    "headline": "Χτίζω full-stack εφαρμογές από το interface μέχρι το data layer.",
+    "intro": "Full-Stack Software Engineer με πάνω από έναν χρόνο προϋπηρεσίας δουλεύοντας στην TeamViewer, όπου ανέπτυξα features σε React και TypeScript frontend και υποστήριξα C++ logic για τον web remote connectivity client. Σχεδιάζω και υλοποιώ τις δικές μου web εφαρμογές — από REST APIs και μοντέλα δεδομένων σε PostgreSQL μέχρι front ends με διάφορες βιβλιοθήκες UI.",
     "viewWork": "Δείτε επιλεγμένα έργα",
     "getInTouch": "Επικοινωνήστε μαζί μου",
     "topologyTitle": "Τοπολογία έργων",
     "topologyCaption": "Τέσσερα επιλεγμένα έργα, μια ενιαία διαδρομή.",
-    "topologyHint": "Επιλέξτε έναν κόμβο έργου για να δείτε λεπτομέρειες.",
+    "topologyHint": "Επιλέξτε ένα έργο για να δείτε λεπτομέρειες.",
     "topologyOpenProject": "Άνοιγμα λεπτομερειών για το έργο {{project}}",
     "topologyCenter": "KP"
   },
@@ -54,11 +54,11 @@
   },
   "About": {
     "eyebrow": "Σχετικά",
-    "title": "Από τις απαιτήσεις στην κυκλοφορία.",
+    "title": "Από τις απαιτήσεις στο release.",
     "paragraphs": [
       "Είμαι ο Κωνσταντίνος Πλατιάς, Full-Stack Software Engineer με έδρα την Ελλάδα. Σπούδασα Πληροφορική στο Οικονομικό Πανεπιστήμιο Αθηνών και αποφοίτησα με 8.9/10, ενώ εργάστηκα ως Software Engineer Intern στην TeamViewer από τον Δεκέμβριο του 2024 έως τον Δεκέμβριο του 2025.",
-      "Η δουλειά μου βρίσκεται ανάμεσα στο front end και το back end: διεπαφές σε React και TypeScript από τη μία, Node.js, Express και PostgreSQL από την άλλη. Με νοιάζει ο ευανάγνωστος κώδικας, η ελεγμένη συμπεριφορά και διεπαφές που σέβονται τους ανθρώπους που τις χρησιμοποιούν.",
-      "Πέρα από τα προϊόντα, μου αρέσει η έρευνα και η χρήση εργαλείων AI για καλύτερο λογισμικό. Η διπλωματική μου εργασία μελέτησε πώς τα LLMs παράγουν Cucumber step definitions, και η AI-assisted ανάπτυξη αποτελεί μέρος της καθημερινής μου ροής εργασίας."
+      "Η δουλειά μου βρίσκεται ανάμεσα στο front end και το back end: interfaces σε React και TypeScript από τη μία, Node.js, Express και PostgreSQL από την άλλη. Νοιάζομαι για τον ευανάγνωστο κώδικα, το tested behaviour και interfaces που σέβονται τους users.",
+      "Πέρα από τα products, μου αρέσει το research και η χρήση εργαλείων AI για καλύτερο λογισμικό. Η διπλωματική μου εργασία μελέτησε πώς τα LLMs παράγουν Cucumber step definitions, και το AI-assisted development αποτελεί μέρος του καθημερινού μου workflow."
     ],
     "stackTitle": "Τεχνολογίες & εργαλεία",
     "stackDescription": "Τα εργαλεία που χρησιμοποιώ πιο συχνά, ομαδοποιημένα ανά περιοχή."
@@ -97,14 +97,14 @@
     "pdfDialogTitle": "Κωνσταντίνος Πλατιάς — Βιογραφικό",
     "pdfDialogDescription": "Προεπισκόπηση του πρωτότυπου PDF του βιογραφικού. Μπορείτε να το κατεβάσετε ή να το ανοίξετε σε νέα καρτέλα.",
     "pdfIframeTitle": "Βιογραφικό Κωνσταντίνου Πλατιά — προεπισκόπηση PDF",
-    "pdfUnsupported": "Το πρόγραμμα περιήγησης δεν μπορεί να εμφανίσει το PDF ενσωματωμένα. Χρησιμοποιήστε το κουμπί λήψης.",
+    "pdfUnsupported": "Το browser δεν μπορεί να εμφανίσει το PDF inline. Χρησιμοποιήστε το κουμπί λήψης.",
     "closePreview": "Κλείσιμο προεπισκόπησης βιογραφικού",
     "originalNote": "Το πρωτότυπο βιογραφικό σε PDF, χωρίς αλλαγές."
   },
   "Contact": {
     "eyebrow": "Επικοινωνία",
-    "title": "Ας μιλήσουμε για λογισμικό.",
-    "description": "Χαίρομαι να έρχομαι σε επαφή για θέσεις μηχανικού, συνεργασίες ή ενδιαφέροντα τεχνικά προβλήματα. Το email είναι ο πιο γρήγορος τρόπος να επικοινωνήσετε μαζί μου.",
+    "title": "Ας μιλήσουμε για software.",
+    "description": "Χαίρομαι να έρχομαι σε επαφή για engineering roles, συνεργασίες ή ενδιαφέροντα τεχνικά προβλήματα. Το email είναι ο πιο γρήγορος τρόπος να επικοινωνήσετε μαζί μου.",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",

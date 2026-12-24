@@ -104,6 +104,56 @@ describe("project data", () => {
     }
   });
 
+  it("uses the chosen English terminology in the Greek copy", () => {
+    const jobTrackr = getProjectById("job-trackr");
+    const thesis = getProjectById("llm-bdd-thesis");
+    const restaurant = getProjectById("restaurant-app");
+    const dungeon = getProjectById("dungeon-escape");
+    const platformRunner = getProjectById("platform-runner");
+    const adSearcher = getProjectById("ad-searcher");
+    const rubiks = getProjectById("rubiks-cube-solver");
+
+    expect(jobTrackr?.text.el.tagline).toContain("workspace");
+    expect(jobTrackr?.text.el.highlights[0]).toContain("deployment");
+    expect(jobTrackr?.text.el.highlights[2]).toContain("hosting");
+
+    expect(thesis?.name.el).toBe(
+      "LLMs για Αυτοματοποιημένους Ελέγχους Αποδοχής Λογισμικού",
+    );
+    expect(thesis?.text.el.summary).toContain("πείραμα τεσσάρων φάσεων");
+    expect(thesis?.text.el.summary).toContain("ελέγχων αποδοχής");
+    expect(thesis?.text.el.highlights.join(" ")).not.toContain("τετραφασ");
+
+    expect(restaurant?.text.el.summary).toContain("e-wallet");
+    expect(restaurant?.text.el.summary).toContain("coverage reports");
+    expect(restaurant?.text.el.highlights[2]).toContain("coverage reports");
+
+    expect(dungeon?.text.el.tagline).toContain("stages");
+    expect(dungeon?.text.el.tagline).toContain("riddles");
+    expect(dungeon?.text.el.highlights[2]).toContain("Windows build");
+
+    expect(platformRunner?.context.el).toBe(
+      "Μάθημα Computer Graphics · 2-person team · Contributor",
+    );
+    expect(platformRunner?.text.el.tagline).toContain("enemies");
+    expect(platformRunner?.text.el.tagline).toContain("traps");
+    expect(platformRunner?.text.el.highlights[3]).toContain("characters");
+
+    expect(adSearcher?.text.el.summary).toContain("vanilla JavaScript");
+    expect(adSearcher?.text.el.summary).toContain("requests");
+    expect(adSearcher?.text.el.highlights[0]).toContain("interface");
+    expect(adSearcher?.text.el.highlights[2]).toContain("Rendering");
+
+    expect(rubiks?.name.el).toBe("Rubik's Cube Solver");
+    expect(rubiks?.context.el).toContain("Heuristic search");
+    expect(rubiks?.text.el.summary).toContain("states");
+    expect(rubiks?.text.el.summary).toContain("moves");
+    expect(rubiks?.text.el.summary).toContain("heuristics");
+    expect(rubiks?.text.el.highlights[0]).toContain("random scrambling");
+    expect(rubiks?.text.el.highlights[2]).toContain("solved sides");
+    expect(rubiks?.text.el.highlights[3]).toContain("classes");
+  });
+
   it("credits Platform Runner as a two-person project with my contribution", () => {
     const platformRunner = getProjectById("platform-runner");
 

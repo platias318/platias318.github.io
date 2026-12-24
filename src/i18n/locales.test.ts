@@ -59,3 +59,45 @@ describe("locale files", () => {
     }
   });
 });
+
+describe("Greek UI copy", () => {
+  it("keeps the chosen English terminology in the hero and about copy", () => {
+    expect(el.Hero.headline).toBe(
+      "Χτίζω full-stack εφαρμογές από το interface μέχρι το data layer.",
+    );
+    expect(el.Hero.intro).toContain("web remote connectivity client");
+    expect(el.Hero.intro).toContain("C++ logic");
+    expect(el.Hero.intro).not.toContain("backend logic");
+
+    expect(el.About.title).toBe("Από τις απαιτήσεις στο release.");
+    expect(el.About.paragraphs[1]).toContain("interfaces");
+    expect(el.About.paragraphs[1]).toContain("tested behaviour");
+    expect(el.About.paragraphs[1]).toContain("users");
+    expect(el.About.paragraphs[2]).toContain("products");
+    expect(el.About.paragraphs[2]).toContain("research");
+    expect(el.About.paragraphs[2]).toContain("AI-assisted development");
+    expect(el.About.paragraphs[2]).toContain("workflow");
+  });
+
+  it("keeps the chosen Greek labels in Work, Project and CV", () => {
+    expect(el.Work.title).toBe("Προβεβλημένα έργα");
+    expect(el.Work.featuredBadge).toBe("Προβεβλημένο");
+    expect(el.About.stackTitle).toBe("Τεχνολογίες & εργαλεία");
+    expect(el.Project.highlightsLabel).toBe("Κύρια σημεία");
+    expect(el.CV.eyebrow).toBe("Βιογραφικό σημείωμα");
+    expect(el.CV.tabs).toEqual({
+      overview: "Επισκόπηση",
+      experience: "Εμπειρία",
+      education: "Εκπαίδευση",
+      skills: "Δεξιότητες",
+      additional: "Πρόσθετα",
+    });
+  });
+
+  it("uses the chosen English terms in the PDF and contact copy", () => {
+    expect(el.CV.pdfUnsupported).toContain("browser");
+    expect(el.CV.pdfUnsupported).toContain("inline");
+    expect(el.Contact.title).toBe("Ας μιλήσουμε για software.");
+    expect(el.Contact.description).toContain("engineering roles");
+  });
+});

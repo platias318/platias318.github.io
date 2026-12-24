@@ -9,7 +9,7 @@ import type { Localized } from "@/types/i18n.types";
 
 export const cvSummary: Localized<string> = {
   en: "Full-Stack Software Engineer with 1+ year of working experience at TeamViewer, building React/TypeScript features and supporting C++ logic for its web-based remote connectivity client. Experienced in REST APIs and Agile/Scrum methodologies. Built and deployed Job Trackr (React, Node.js, PostgreSQL), alongside a range of university and personal projects. BSc in Computer Science from Athens University of Economics and Business (8.9/10), with a university thesis researching the use of LLMs for generating automated software acceptance tests.",
-  el: "Full-Stack Software Engineer με πάνω από 1 χρόνο επαγγελματικής εμπειρίας στην TeamViewer, όπου αναπτύσσω features σε React/TypeScript και υποστηρίζω C++ logic για τον web-based client απομακρυσμένης σύνδεσης. Έχω εμπειρία σε REST APIs και μεθοδολογίες Agile/Scrum. Έχω κατασκευάσει και διαθέσει το Job Trackr (React, Node.js, PostgreSQL), μαζί με μια σειρά από πανεπιστημιακά και προσωπικά έργα. Πτυχίο Πληροφορικής από το Οικονομικό Πανεπιστήμιο Αθηνών (8.9/10), με διπλωματική εργασία στη χρήση LLMs για τη δημιουργία αυτοματοποιημένων software acceptance tests.",
+  el: "Full-Stack Software Engineer με πάνω από 1 χρόνο επαγγελματικής εμπειρίας στην TeamViewer, όπου αναπτύσσω features σε React/TypeScript και υποστηρίζω C++ logic για τον web remote connectivity client. Έχω εμπειρία σε REST APIs και μεθοδολογίες Agile/Scrum. Έχω υλοποιήσει και κάνει deploy το Job Trackr (React, Node.js, PostgreSQL), μαζί με μια σειρά από πανεπιστημιακά και προσωπικά έργα. Πτυχίο Πληροφορικής από το Οικονομικό Πανεπιστήμιο Αθηνών (8.9/10), με διπλωματική εργασία στη χρήση LLMs για τη δημιουργία αυτόματων ελέγχων αποδοχής λογισμικού.",
 };
 
 export const cvExperience: readonly ICvExperience[] = [
@@ -18,7 +18,7 @@ export const cvExperience: readonly ICvExperience[] = [
     company: "TeamViewer",
     role: {
       en: "Software Engineer Intern",
-      el: "Ασκούμενος Μηχανικός Λογισμικού",
+      el: "Software Engineer Intern",
     },
     period: {
       en: "Dec 2024 – Dec 2025",
@@ -34,11 +34,11 @@ export const cvExperience: readonly ICvExperience[] = [
         "Worked in an Agile/Scrum team with code reviews, using Git, Bitbucket and Jira.",
       ],
       el: [
-        "Ανάπτυξη και συντήρηση features του web client απομακρυσμένης σύνδεσης (web.teamviewer.com) με React 18, TypeScript 5, HTML/CSS και SQL.",
-        "Διερεύνηση, debugging και αναδόμηση της λειτουργίας κοινής χρήσης clipboard, με επίλυση προβλημάτων σε διαφορετικές ροές απομακρυσμένων συνεδριών.",
+        "Ανάπτυξη και συντήρηση features του web remote connectivity client (web.teamviewer.com) με React 18, TypeScript 5, HTML/CSS και SQL.",
+        "Διερεύνηση, debugging και refactoring της λειτουργίας clipboard sharing, με επίλυση προβλημάτων σε διαφορετικά remote session workflows.",
         "Μεταφορά features του desktop client στον web client, με κατασκευή διεπαφών React/TypeScript και υποστήριξη C++ logic.",
-        "Υλοποίηση post-session notes, ώστε οι χρήστες να γράφουν και να αποθηκεύουν σημειώσεις στο προφίλ τους μετά από μια απομακρυσμένη συνεδρία.",
-        "Μετάβαση του UI στα νεότερα components του Fluent UI, σε στενή συνεργασία με UX designers.",
+        "Υλοποίηση post-session notes, ώστε οι χρήστες να γράφουν και να αποθηκεύουν σημειώσεις στο προφίλ τους μετά από ένα remote session.",
+        "Migration του UI στα νεότερα components του Fluent UI, σε στενή συνεργασία με UX designers.",
         "Εργασία σε ομάδα Agile/Scrum με code reviews, χρησιμοποιώντας Git, Bitbucket και Jira.",
       ],
     },
@@ -69,7 +69,7 @@ export const cvEducation: readonly ICvEducation[] = [
         "Diploma thesis: Utilization of LLMs for the development of automated Software Acceptance Testing in Java.",
       ],
       el: [
-        "Διπλωματική εργασία: Αξιοποίηση LLMs για την ανάπτυξη αυτοματοποιημένου Software Acceptance Testing σε Java.",
+        "Διπλωματική εργασία: Αξιοποίηση LLMs για την ανάπτυξη αυτόματων ελέγχων αποδοχής λογισμικού σε Java.",
       ],
     },
   },
@@ -80,7 +80,7 @@ export const cvSkillGroups: readonly ICvSkillGroup[] = [
     id: "languages",
     category: {
       en: "Programming Languages",
-      el: "Γλώσσες προγραμματισμού",
+      el: "Programming Languages",
     },
     items: {
       en: ["JavaScript", "TypeScript", "Java", "C++", "SQL", "HTML/CSS"],
@@ -91,18 +91,30 @@ export const cvSkillGroups: readonly ICvSkillGroup[] = [
     id: "frontend",
     category: {
       en: "Frontend Development",
-      el: "Frontend ανάπτυξη",
+      el: "Frontend Development",
     },
     items: {
-      en: ["React", "Redux Toolkit", "Material UI", "Fluent UI", "Responsive design"],
-      el: ["React", "Redux Toolkit", "Material UI", "Fluent UI", "Responsive design"],
+      en: [
+        "React",
+        "Redux Toolkit",
+        "Material UI",
+        "Fluent UI",
+        "Responsive design",
+      ],
+      el: [
+        "React",
+        "Redux Toolkit",
+        "Material UI",
+        "Fluent UI",
+        "Responsive design",
+      ],
     },
   },
   {
     id: "backend-data",
     category: {
       en: "Backend Development and Data",
-      el: "Backend ανάπτυξη και δεδομένα",
+      el: "Backend Development and Data",
     },
     items: {
       en: ["Node.js", "Express", "REST APIs", "PostgreSQL", "OAuth 2.0"],
@@ -113,11 +125,31 @@ export const cvSkillGroups: readonly ICvSkillGroup[] = [
     id: "testing-tools",
     category: {
       en: "Testing and developer tools",
-      el: "Testing και εργαλεία ανάπτυξης",
+      el: "Testing and developer tools",
     },
     items: {
-      en: ["JUnit", "Cucumber", "Git", "GitHub", "GitLab", "Bitbucket", "Jira", "Vercel", "Postman"],
-      el: ["JUnit", "Cucumber", "Git", "GitHub", "GitLab", "Bitbucket", "Jira", "Vercel", "Postman"],
+      en: [
+        "JUnit",
+        "Cucumber",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Jira",
+        "Vercel",
+        "Postman",
+      ],
+      el: [
+        "JUnit",
+        "Cucumber",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Jira",
+        "Vercel",
+        "Postman",
+      ],
     },
   },
   {
@@ -143,7 +175,7 @@ export const cvSkillGroups: readonly ICvSkillGroup[] = [
     id: "ways-of-working",
     category: {
       en: "Ways of working",
-      el: "Τρόπος εργασίας",
+      el: "Ways of working",
     },
     items: {
       en: ["Agile/Scrum", "BDD", "Code reviews"],
@@ -186,7 +218,7 @@ export const cvAdditional: readonly ICvAdditionalEntry[] = [
     },
     description: {
       en: "Compulsory service, Hellenic Army · Feb 2026 – Oct 2026",
-      el: "Υποχρεωτική θητεία, Ελληνικός Στρατός · Φεβ 2026 – Οκτ 2026",
+      el: "Υποχρεωτική στρατιωτική θητεία, Ελληνικός Στρατός · Φεβ 2026 – Οκτ 2026",
     },
   },
 ];
