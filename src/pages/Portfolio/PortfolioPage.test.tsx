@@ -1,15 +1,42 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { getProjectById } from "@/data/projects";
+import i18n, { LANGUAGE_STORAGE_KEY } from "@/i18n";
 import en from "@/locales/en/translation.json";
+import type { IProject, ProjectId } from "@/types/project.types";
 
 import { PortfolioPage } from "./PortfolioPage";
 
+const requireProject = (id: ProjectId): IProject => {
+  const project = getProjectById(id);
+
+  if (!project) {
+    throw new Error(`Missing project: ${id}`);
+  }
+
+  return project;
+};
+
+const jobTrackr = requireProject("job-trackr");
+
+const resetLanguage = async () => {
+  await i18n.changeLanguage("en");
+  localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+};
+
 describe("PortfolioPage", () => {
-  it("renders the header, main landmark and footer", () => {
+  beforeEach(resetLanguage);
+  afterEach(resetLanguage);
+
+  it("renders the header, hero, main landmark and footer", () => {
     render(<PortfolioPage />);
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: en.Hero.headline }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("main", { name: "Portfolio" }),
     ).toHaveAttribute("id", "main-content");
@@ -28,5 +55,43 @@ describe("PortfolioPage", () => {
       "href",
       "#top",
     );
+  });
+
+  it("opens project details from the hero topology and closes them", async () => {
+    const user = userEvent.setup();
+
+    render(<PortfolioPage />);
+
+    const topology = screen.getByRole("group", {
+      name: en.Hero.topologyTitle,
+    });
+
+    await user.click(
+      within(topology).getByRole("button", {
+        name: en.Hero.topologyOpenProject.replace("{{project}}", "Job Trackr"),
+      }),
+    );
+
+    const dialogName = en.Project.dialogLabel.replace(
+      "{{project}}",
+      "Job Trackr",
+    );
+    const dialog = await screen.findByRole("dialog", {
+      name: dialogName,
+    });
+
+    expect(
+      within(dialog).getByText(jobTrackr.text.en.summary),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(dialog).getByRole("button", { name: en.Project.closeDialog }),
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: dialogName }),
+      ).not.toBeInTheDocument();
+    });
   });
 });

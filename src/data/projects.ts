@@ -8,6 +8,10 @@ export const projects = [
       en: "Job Trackr",
       el: "Job Trackr",
     },
+    shortName: {
+      en: "Job Trackr",
+      el: "Job Trackr",
+    },
     context: {
       en: "Personal project · 2026",
       el: "Προσωπικό έργο · 2026",
@@ -60,6 +64,10 @@ export const projects = [
       en: "LLMs for Automated Acceptance Testing",
       el: "LLMs για Αυτοματοποιημένους Ελέγχους Αποδοχής Λογισμικού",
     },
+    shortName: {
+      en: "LLM/BDD Thesis",
+      el: "Διπλωματική LLM/BDD",
+    },
     context: {
       en: "Diploma thesis · AUEB · 2024",
       el: "Διπλωματική εργασία · ΟΠΑ · 2024",
@@ -102,6 +110,10 @@ export const projects = [
     name: {
       en: "Restaurant Smartphone Application",
       el: "Εφαρμογή Εστιατορίου για Smartphone",
+    },
+    shortName: {
+      en: "Restaurant App",
+      el: "Εφαρμογή Εστιατορίου",
     },
     context: {
       en: "University project · 2023",
@@ -146,6 +158,10 @@ export const projects = [
       en: "Dungeon Escape",
       el: "Dungeon Escape",
     },
+    shortName: {
+      en: "Dungeon Escape",
+      el: "Dungeon Escape",
+    },
     context: {
       en: "University project · Unity & C#",
       el: "Πανεπιστημιακό έργο · Unity & C#",
@@ -183,6 +199,10 @@ export const projects = [
     id: "platform-runner",
     tier: "more",
     name: {
+      en: "2.5D Platform Runner",
+      el: "2.5D Platform Runner",
+    },
+    shortName: {
       en: "2.5D Platform Runner",
       el: "2.5D Platform Runner",
     },
@@ -228,6 +248,10 @@ export const projects = [
       en: "Football Monopoly",
       el: "Football Monopoly",
     },
+    shortName: {
+      en: "Football Monopoly",
+      el: "Football Monopoly",
+    },
     context: {
       en: "University project · 2nd year · C++",
       el: "Πανεπιστημιακό έργο · 2ο έτος · C++",
@@ -265,6 +289,10 @@ export const projects = [
     id: "ad-searcher",
     tier: "more",
     name: {
+      en: "Ad Searcher",
+      el: "Ad Searcher",
+    },
+    shortName: {
       en: "Ad Searcher",
       el: "Ad Searcher",
     },
@@ -306,6 +334,10 @@ export const projects = [
     id: "rubiks-cube-solver",
     tier: "more",
     name: {
+      en: "Rubik's Cube Solver",
+      el: "Rubik's Cube Solver",
+    },
+    shortName: {
       en: "Rubik's Cube Solver",
       el: "Rubik's Cube Solver",
     },

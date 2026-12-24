@@ -1,12 +1,33 @@
 import { Box } from "@mui/material";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { getProjectById } from "@/data/projects";
+import type { ProjectId } from "@/types/project.types";
 
 import { Footer } from "./components/Footer/Footer";
 import { Header } from "./components/Header/Header";
+import { Hero } from "./components/Hero/Hero";
+import { ProjectDialog } from "./components/ProjectDialog/ProjectDialog";
 import { portfolioPageStyles } from "./PortfolioPage.styles";
 
 export const PortfolioPage = () => {
   const { t } = useTranslation();
+  const [activeProjectId, setActiveProjectId] = useState<ProjectId | null>(
+    null,
+  );
+
+  const activeProject = activeProjectId
+    ? (getProjectById(activeProjectId) ?? null)
+    : null;
+
+  const handleOpenProject = (projectId: ProjectId) => {
+    setActiveProjectId(projectId);
+  };
+
+  const handleCloseProject = () => {
+    setActiveProjectId(null);
+  };
 
   return (
     <Box id="top" sx={portfolioPageStyles.root}>
@@ -24,8 +45,11 @@ export const PortfolioPage = () => {
         tabIndex={-1}
         aria-label="Portfolio"
         sx={portfolioPageStyles.main}
-      />
+      >
+        <Hero onOpenProject={handleOpenProject} />
+      </Box>
       <Footer />
+      <ProjectDialog project={activeProject} onClose={handleCloseProject} />
     </Box>
   );
 };

@@ -81,6 +81,8 @@ describe("project data", () => {
 
       expect(project.name.en.trim(), project.id).not.toBe("");
       expect(project.name.el.trim(), project.id).not.toBe("");
+      expect(project.shortName.en.trim(), project.id).not.toBe("");
+      expect(project.shortName.el.trim(), project.id).not.toBe("");
       expect(project.context.en.trim(), project.id).not.toBe("");
       expect(project.context.el.trim(), project.id).not.toBe("");
 

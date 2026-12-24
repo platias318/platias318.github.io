@@ -27,6 +27,7 @@ export interface IProject {
   id: ProjectId;
   tier: ProjectTier;
   name: Localized<string>;
+  shortName: Localized<string>;
   context: Localized<string>;
   stack: readonly string[];
   links: IProjectLinks;
