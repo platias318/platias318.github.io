@@ -1,0 +1,123 @@
+{
+  "Meta": {
+    "title": "Konstantinos Platias · Full-Stack Software Engineer",
+    "description": "Portfolio of Konstantinos Platias, Full-Stack Software Engineer — full-stack web products, applied LLM research, mobile apps and games."
+  },
+  "Nav": {
+    "label": "Primary navigation",
+    "home": "Konstantinos Platias — home",
+    "work": "Work",
+    "about": "About",
+    "cv": "CV",
+    "contact": "Contact",
+    "downloadCv": "Download CV",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "language": "Language",
+    "switchToEnglish": "Switch to English",
+    "switchToGreek": "Switch to Greek",
+    "skipToContent": "Skip to content"
+  },
+  "Hero": {
+    "eyebrow": "Full-Stack Software Engineer",
+    "headline": "I build full-stack software from interface to data layer.",
+    "intro": "Full-Stack Software Engineer with over a year at TeamViewer, building React and TypeScript features and supporting C++ logic for a web-based remote connectivity client. I also design and ship my own products — from REST APIs and PostgreSQL data models to polished Material UI front ends.",
+    "viewWork": "View selected work",
+    "getInTouch": "Get in touch",
+    "topologyTitle": "Project topology",
+    "topologyCaption": "Four featured projects, one connected body of work.",
+    "topologyHint": "Select a project node to open its details.",
+    "topologyOpenProject": "Open details for {{project}}",
+    "topologyCenter": "KP"
+  },
+  "Work": {
+    "eyebrow": "Selected work",
+    "title": "Featured projects",
+    "description": "Four projects that show the range of what I build: production full-stack apps, applied LLM research, mobile engineering and game development.",
+    "featuredBadge": "Featured"
+  },
+  "MoreProjects": {
+    "eyebrow": "More projects",
+    "title": "Additional work",
+    "description": "Smaller experiments and university projects across C++, JavaScript, Java and Unity."
+  },
+  "Project": {
+    "viewDetails": "View details",
+    "stackLabel": "Stack",
+    "highlightsLabel": "Highlights",
+    "viewOnGithub": "View on GitHub",
+    "liveDemo": "Live demo",
+    "openGithub": "Open {{project}} on GitHub in a new tab",
+    "openLiveDemo": "Open the live demo of {{project}} in a new tab",
+    "dialogLabel": "{{project}} details",
+    "closeDialog": "Close dialog"
+  },
+  "About": {
+    "eyebrow": "About",
+    "title": "From requirements to release.",
+    "paragraphs": [
+      "I'm Konstantinos Platias, a Full-Stack Software Engineer based in Greece. I studied Computer Science at Athens University of Economics and Business, graduating with 8.9/10, and worked as a Software Engineer Intern at TeamViewer from December 2024 to December 2025.",
+      "My work sits between front end and back end: React and TypeScript interfaces on one side, Node.js, Express and PostgreSQL on the other. I care about readable code, tested behaviour and interfaces that respect the people using them.",
+      "Alongside product work, I enjoy research and using AI tools to build better software. My diploma thesis studied how LLMs generate Cucumber step definitions, and AI-assisted development is part of my daily workflow."
+    ],
+    "stackTitle": "Stack & tools",
+    "stackDescription": "The tools I reach for most often, grouped by area."
+  },
+  "CV": {
+    "eyebrow": "Curriculum vitae",
+    "title": "Experience & background",
+    "description": "An interactive overview of my experience, education and skills. The original PDF is available to preview or download.",
+    "previewPdf": "Preview PDF",
+    "downloadPdf": "Download PDF",
+    "openInNewTab": "Open in new tab",
+    "tabsLabel": "CV sections",
+    "tabs": {
+      "overview": "Overview",
+      "experience": "Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "additional": "Additional"
+    },
+    "overviewTitle": "Profile",
+    "experienceTitle": "Work experience",
+    "educationTitle": "Education",
+    "skillsTitle": "Skills",
+    "additionalTitle": "Languages & additional",
+    "languagesLabel": "Languages",
+    "militaryLabel": "Military service",
+    "profileHighlightsLabel": "At a glance",
+    "profileExperienceLabel": "Experience",
+    "profileExperienceValue": "TeamViewer · Software Engineer Intern",
+    "profileEducationLabel": "Education",
+    "profileEducationValue": "BSc Computer Science, AUEB · 8.9/10",
+    "profileFocusLabel": "Focus",
+    "profileFocusValue": "Full-stack web · React · TypeScript · Node.js",
+    "profileLocationLabel": "Location",
+    "profileLocationValue": "Greece",
+    "pdfDialogTitle": "Konstantinos Platias — CV",
+    "pdfDialogDescription": "Preview of the original CV PDF. You can download it or open it in a new tab.",
+    "pdfIframeTitle": "Konstantinos Platias CV — PDF preview",
+    "pdfUnsupported": "Your browser can't display the PDF inline. Use the download button instead.",
+    "closePreview": "Close CV preview",
+    "originalNote": "The original PDF CV, hosted without changes."
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Let's talk software.",
+    "description": "I'm happy to connect about engineering roles, collaborations or interesting problems. Email is the quickest way to reach me.",
+    "emailLabel": "Email",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "sendEmail": "Send an email",
+    "connectLinkedin": "Connect on LinkedIn",
+    "viewGithub": "View GitHub profile",
+    "opensInNewTab": "{{label}} (opens in a new tab)"
+  },
+  "Footer": {
+    "tagline": "Full-Stack Software Engineer based in Greece.",
+    "builtWith": "Built with React, TypeScript and Material UI.",
+    "sourceCode": "Source on GitHub",
+    "backToTop": "Back to top",
+    "copyright": "Konstantinos Platias"
+  }
+}
