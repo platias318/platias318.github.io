@@ -6,6 +6,7 @@ import { getProjectById } from "@/data/projects";
 import type { ProjectId } from "@/types/project.types";
 
 import { About } from "./components/About/About";
+import { Cv } from "./components/Cv/Cv";
 import { Footer } from "./components/Footer/Footer";
 import { Header } from "./components/Header/Header";
 import { Hero } from "./components/Hero/Hero";
@@ -53,6 +54,7 @@ export const PortfolioPage = () => {
         <SelectedWork onOpenProject={handleOpenProject} />
         <MoreProjects onOpenProject={handleOpenProject} />
         <About />
+        <Cv />
       </Box>
       <Footer />
       <ProjectDialog project={activeProject} onClose={handleCloseProject} />
