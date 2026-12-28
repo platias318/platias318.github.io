@@ -115,7 +115,7 @@ describe("project data", () => {
     const adSearcher = getProjectById("ad-searcher");
     const rubiks = getProjectById("rubiks-cube-solver");
 
-    expect(jobTrackr?.text.el.tagline).toContain("workspace");
+    expect(jobTrackr?.text.el.tagline).toContain("web εφαρμογή");
     expect(jobTrackr?.text.el.highlights[0]).toContain("deployment");
     expect(jobTrackr?.text.el.highlights[2]).toContain("hosting");
 

@@ -20,6 +20,7 @@ export const projects = [
       "React",
       "TypeScript",
       "Material UI",
+      "Redux Toolkit",
       "Node.js",
       "Express",
       "PostgreSQL",
@@ -33,7 +34,7 @@ export const projects = [
     text: {
       en: {
         tagline:
-          "A full-stack workspace for tracking job applications, interviews and offers.",
+          "A full-stack web application, hosted on Vercel, for tracking job applications, interviews and offers.",
         summary:
           "Job Trackr is a deployed full-stack web app that keeps a job search in one place: application stages, follow-up dates, interviews, offers and supporting documents. It pairs a React and Material UI front end with an Express REST API and a Neon-hosted PostgreSQL database.",
         highlights: [
@@ -45,7 +46,7 @@ export const projects = [
       },
       el: {
         tagline:
-          "Ένα full-stack workspace για την παρακολούθηση αιτήσεων εργασίας, συνεντεύξεων και προσφορών.",
+          "Μια full-stack web εφαρμογή, με hosting στο Vercel, για την παρακολούθηση αιτήσεων εργασίας, συνεντεύξεων και προσφορών.",
         summary:
           "Το Job Trackr είναι μια deployed full-stack web εφαρμογή που συγκεντρώνει όλη τη διαδικασία αναζήτησης εργασίας σε ένα σημείο: στάδια αιτήσεων, ημερομηνίες follow-up, συνεντεύξεις, προσφορές και συνοδευτικά έγγραφα. Συνδυάζει front end σε React και Material UI με REST API σε Express και βάση δεδομένων PostgreSQL στο Neon.",
         highlights: [
