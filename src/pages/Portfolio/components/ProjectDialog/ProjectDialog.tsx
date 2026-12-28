@@ -9,9 +9,8 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
-import { useTranslation } from "react-i18next";
 
-import { normalizeLanguage } from "@/i18n";
+import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
 import type { IProject } from "@/types/project.types";
 
 import { projectDialogStyles } from "./ProjectDialog.styles";
@@ -25,10 +24,7 @@ const LABEL_ID = "project-dialog-label";
 const DESCRIPTION_ID = "project-dialog-description";
 
 export const ProjectDialog = ({ project, onClose }: IProjectDialogProps) => {
-  const { t, i18n } = useTranslation();
-  const language = normalizeLanguage(
-    i18n.resolvedLanguage ?? i18n.language,
-  );
+  const { t, language } = usePortfolioTranslation();
 
   const name = project?.name[language] ?? "";
   const content = project?.text[language];

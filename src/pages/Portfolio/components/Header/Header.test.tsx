@@ -2,15 +2,10 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import i18n, { LANGUAGE_STORAGE_KEY } from "@/i18n";
 import en from "@/locales/en/translation.json";
+import { resetLanguage } from "@/test/helpers";
 
 import { Header } from "./Header";
-
-const resetLanguage = async () => {
-  await i18n.changeLanguage("en");
-  localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-};
 
 describe("Header", () => {
   beforeEach(resetLanguage);

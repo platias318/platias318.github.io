@@ -1,8 +1,7 @@
 import { Box, Container, Typography } from "@mui/material";
-import { useTranslation } from "react-i18next";
 
 import { cvSkillGroups } from "@/data/cv";
-import { normalizeLanguage } from "@/i18n";
+import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
 
 import { aboutStyles } from "./About.styles";
 
@@ -15,10 +14,7 @@ const keepShortSkillTogether = (skill: string) =>
     : skill;
 
 export const About = () => {
-  const { t, i18n } = useTranslation();
-  const language = normalizeLanguage(
-    i18n.resolvedLanguage ?? i18n.language,
-  );
+  const { t, language } = usePortfolioTranslation();
   const paragraphs = t("About.paragraphs", { returnObjects: true });
   const stackTitle = t("About.stackTitle");
 

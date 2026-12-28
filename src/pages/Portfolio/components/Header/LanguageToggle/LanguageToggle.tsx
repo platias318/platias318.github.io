@@ -1,8 +1,7 @@
 import TranslateRounded from "@mui/icons-material/TranslateRounded";
 import { Button, Tooltip } from "@mui/material";
-import { useTranslation } from "react-i18next";
 
-import { normalizeLanguage } from "@/i18n";
+import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
 import type { Language } from "@/types/i18n.types";
 
 import { languageToggleStyles } from "./LanguageToggle.styles";
@@ -18,8 +17,7 @@ const LANGUAGE_CODE_LABEL: Record<Language, string> = {
 };
 
 export const LanguageToggle = () => {
-  const { t, i18n } = useTranslation();
-  const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
+  const { t, i18n, language } = usePortfolioTranslation();
   const nextLanguage = NEXT_LANGUAGE[language];
   const nextLabel =
     nextLanguage === "el"

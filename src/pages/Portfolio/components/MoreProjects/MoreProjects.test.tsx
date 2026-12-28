@@ -3,16 +3,12 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { featuredProjects, moreProjects } from "@/data/projects";
-import i18n, { LANGUAGE_STORAGE_KEY } from "@/i18n";
+import i18n from "@/i18n";
 import el from "@/locales/el/translation.json";
 import en from "@/locales/en/translation.json";
+import { resetLanguage } from "@/test/helpers";
 
 import { MoreProjects } from "./MoreProjects";
-
-const resetLanguage = async () => {
-  await i18n.changeLanguage("en");
-  localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-};
 
 describe("MoreProjects", () => {
   beforeEach(resetLanguage);

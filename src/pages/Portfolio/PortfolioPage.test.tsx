@@ -3,29 +3,12 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { siteConfig, toPublicUrl } from "@/config/site";
-import { getProjectById } from "@/data/projects";
-import i18n, { LANGUAGE_STORAGE_KEY } from "@/i18n";
 import en from "@/locales/en/translation.json";
-import type { IProject, ProjectId } from "@/types/project.types";
+import { requireProject, resetLanguage } from "@/test/helpers";
 
 import { PortfolioPage } from "./PortfolioPage";
 
-const requireProject = (id: ProjectId): IProject => {
-  const project = getProjectById(id);
-
-  if (!project) {
-    throw new Error(`Missing project: ${id}`);
-  }
-
-  return project;
-};
-
 const jobTrackr = requireProject("job-trackr");
-
-const resetLanguage = async () => {
-  await i18n.changeLanguage("en");
-  localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-};
 
 describe("PortfolioPage", () => {
   beforeEach(resetLanguage);

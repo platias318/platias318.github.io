@@ -1,8 +1,7 @@
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import { Box } from "@mui/material";
-import { useTranslation } from "react-i18next";
 
-import { normalizeLanguage } from "@/i18n";
+import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
 import type { IProject, ProjectId } from "@/types/project.types";
 
 import { projectRowStyles } from "./ProjectRow.styles";
@@ -13,10 +12,7 @@ interface IProjectRowProps {
 }
 
 export const ProjectRow = ({ project, onOpenProject }: IProjectRowProps) => {
-  const { t, i18n } = useTranslation();
-  const language = normalizeLanguage(
-    i18n.resolvedLanguage ?? i18n.language,
-  );
+  const { t, language } = usePortfolioTranslation();
   const name = project.name[language];
 
   return (

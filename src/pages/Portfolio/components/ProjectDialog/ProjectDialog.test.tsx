@@ -2,31 +2,15 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { getProjectById } from "@/data/projects";
-import i18n, { LANGUAGE_STORAGE_KEY } from "@/i18n";
+import i18n from "@/i18n";
 import el from "@/locales/el/translation.json";
 import en from "@/locales/en/translation.json";
-import type { IProject, ProjectId } from "@/types/project.types";
+import { requireProject, resetLanguage } from "@/test/helpers";
 
 import { ProjectDialog } from "./ProjectDialog";
 
-const requireProject = (id: ProjectId): IProject => {
-  const project = getProjectById(id);
-
-  if (!project) {
-    throw new Error(`Missing project: ${id}`);
-  }
-
-  return project;
-};
-
 const jobTrackr = requireProject("job-trackr");
 const thesis = requireProject("llm-bdd-thesis");
-
-const resetLanguage = async () => {
-  await i18n.changeLanguage("en");
-  localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-};
 
 describe("ProjectDialog", () => {
   beforeEach(resetLanguage);

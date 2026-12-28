@@ -1,17 +1,13 @@
 import { Box, Typography } from "@mui/material";
-import { useTranslation } from "react-i18next";
 
 import { cvAdditional, cvLanguages } from "@/data/cv";
-import { normalizeLanguage } from "@/i18n";
+import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
 
 import { cvPanelStyles } from "../CvPanels.styles";
 import { additionalPanelStyles } from "./AdditionalPanel.styles";
 
 export const AdditionalPanel = () => {
-  const { t, i18n } = useTranslation();
-  const language = normalizeLanguage(
-    i18n.resolvedLanguage ?? i18n.language,
-  );
+  const { t, language } = usePortfolioTranslation();
 
   return (
     <Box sx={cvPanelStyles.root}>

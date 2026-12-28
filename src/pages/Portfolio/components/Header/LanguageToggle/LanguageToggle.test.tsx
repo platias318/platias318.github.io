@@ -5,13 +5,9 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import i18n, { LANGUAGE_STORAGE_KEY } from "@/i18n";
 import el from "@/locales/el/translation.json";
 import en from "@/locales/en/translation.json";
+import { resetLanguage } from "@/test/helpers";
 
 import { LanguageToggle } from "./LanguageToggle";
-
-const resetLanguage = async () => {
-  await i18n.changeLanguage("en");
-  localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-};
 
 describe("LanguageToggle", () => {
   beforeEach(resetLanguage);

@@ -13,6 +13,11 @@ export const FONT_FAMILY =
 export const MONO_FONT_FAMILY =
   '"JetBrains Mono Variable", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace';
 
+const PAPER_SURFACE_STYLE = {
+  backgroundImage: "none",
+  borderColor: SURFACES.line,
+};
+
 export const portfolioTheme = createTheme({
   palette: {
     mode: "dark",
@@ -212,18 +217,12 @@ export const portfolioTheme = createTheme({
     },
     MuiPaper: {
       styleOverrides: {
-        root: {
-          backgroundImage: "none",
-          borderColor: SURFACES.line,
-        },
+        root: PAPER_SURFACE_STYLE,
       },
     },
     MuiCard: {
       styleOverrides: {
-        root: {
-          backgroundImage: "none",
-          borderColor: SURFACES.line,
-        },
+        root: PAPER_SURFACE_STYLE,
       },
     },
     MuiChip: {
