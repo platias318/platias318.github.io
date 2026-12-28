@@ -5,80 +5,54 @@ import { MONO_FONT_FAMILY, SURFACES } from "@/theme/theme";
 interface IFooterStyles {
   root: SxProps<Theme>;
   container: SxProps<Theme>;
-  top: SxProps<Theme>;
-  brand: SxProps<Theme>;
-  brandText: SxProps<Theme>;
-  brandName: SxProps<Theme>;
-  tagline: SxProps<Theme>;
-  links: SxProps<Theme>;
-  link: SxProps<Theme>;
-  divider: SxProps<Theme>;
-  bottom: SxProps<Theme>;
+  bar: SxProps<Theme>;
   meta: SxProps<Theme>;
+  right: SxProps<Theme>;
   builtWith: SxProps<Theme>;
+  sourceLink: SxProps<Theme>;
 }
 
 export const footerStyles: IFooterStyles = {
   root: (theme: Theme) => ({
-    position: "relative",
     mt: "auto",
     borderTop: `1px solid ${theme.palette.divider}`,
-    background: `linear-gradient(180deg, ${SURFACES.ink950} 0%, ${SURFACES.ink900} 100%)`,
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      insetInline: 0,
-      top: "-1px",
-      height: "1px",
-      background: `linear-gradient(90deg, ${theme.palette.primary.main} 0%, transparent 28%, transparent 72%, ${theme.palette.secondary.main} 100%)`,
-      opacity: 0.55,
-      pointerEvents: "none",
-    },
+    background: SURFACES.ink950,
   }),
   container: {
     px: { xs: 2, sm: 3, md: 4 },
-    py: { xs: 5, md: 6 },
+    py: { xs: 3, sm: 3.5 },
   },
-  top: {
+  bar: {
     display: "flex",
-    flexDirection: { xs: "column", md: "row" },
-    alignItems: { xs: "flex-start", md: "center" },
+    flexDirection: { xs: "column", sm: "row" },
+    alignItems: { xs: "flex-start", sm: "center" },
     justifyContent: "space-between",
-    gap: 3,
+    gap: { xs: 1.5, sm: 2 },
   },
-  brand: {
-    display: "flex",
-    alignItems: "center",
-    gap: 1.5,
-    minWidth: 0,
-  },
-  brandText: {
-    display: "flex",
-    flexDirection: "column",
-    minWidth: 0,
-  },
-  brandName: {
-    color: "text.primary",
-    fontSize: "1rem",
-    fontWeight: 600,
-    lineHeight: 1.3,
-  },
-  tagline: {
+  meta: {
     color: "text.secondary",
-    mt: 0.25,
+    fontSize: "0.8rem",
+    lineHeight: 1.6,
   },
-  links: {
+  right: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: { xs: 2, sm: 2.5 },
+    gap: { xs: 1.25, sm: 2.25 },
   },
-  link: (theme: Theme) => ({
+  builtWith: {
+    color: "text.secondary",
+    fontFamily: MONO_FONT_FAMILY,
+    fontSize: "0.68rem",
+    letterSpacing: "0.02em",
+    lineHeight: 1.6,
+  },
+  sourceLink: (theme: Theme) => ({
     display: "inline-flex",
     alignItems: "center",
     gap: 0.75,
     color: theme.palette.text.secondary,
-    fontSize: "0.875rem",
+    fontSize: "0.8rem",
     fontWeight: 500,
     textDecoration: "none",
     transition: "color 160ms ease",
@@ -86,28 +60,7 @@ export const footerStyles: IFooterStyles = {
       color: theme.palette.secondary.main,
     },
     "& svg": {
-      fontSize: 17,
+      fontSize: 16,
     },
   }),
-  divider: {
-    my: { xs: 3, md: 4 },
-  },
-  bottom: {
-    display: "flex",
-    flexDirection: { xs: "column", sm: "row" },
-    alignItems: { xs: "flex-start", sm: "center" },
-    justifyContent: "space-between",
-    gap: 1.5,
-  },
-  meta: {
-    color: "text.secondary",
-    fontSize: "0.8rem",
-  },
-  builtWith: {
-    color: "text.secondary",
-    fontFamily: MONO_FONT_FAMILY,
-    fontSize: "0.7rem",
-    letterSpacing: "0.02em",
-    textAlign: { xs: "left", sm: "right" },
-  },
 };

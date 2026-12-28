@@ -17,18 +17,16 @@ describe("Footer", () => {
   beforeEach(resetLanguage);
   afterEach(resetLanguage);
 
-  it("renders the identity, source link and back-to-top link", () => {
+  it("renders a slim footer with copyright, built-with note and source link", () => {
     render(<Footer />);
 
     const footer = screen.getByRole("contentinfo");
 
     expect(
       within(footer).getByText(
-        `© ${new Date().getFullYear()} ${siteConfig.name}`,
+        `© ${new Date().getFullYear()} ${en.Footer.copyright}`,
       ),
     ).toBeInTheDocument();
-    expect(within(footer).getByText(siteConfig.name)).toBeInTheDocument();
-    expect(within(footer).getByText(en.Footer.tagline)).toBeInTheDocument();
     expect(within(footer).getByText(en.Footer.builtWith)).toBeInTheDocument();
 
     const sourceLink = within(footer).getByRole("link", {
@@ -42,9 +40,8 @@ describe("Footer", () => {
     expect(sourceLink).toHaveAttribute("target", "_blank");
     expect(sourceLink).toHaveAttribute("rel", "noopener noreferrer");
 
-    expect(
-      within(footer).getByRole("link", { name: en.Footer.backToTop }),
-    ).toHaveAttribute("href", "#top");
+    expect(within(footer).getAllByRole("link")).toHaveLength(1);
+    expect(footer.querySelector('a[href="#top"]')).not.toBeInTheDocument();
   });
 
   it("renders the Greek footer copy when Greek is selected", async () => {
@@ -53,10 +50,19 @@ describe("Footer", () => {
 
     const footer = screen.getByRole("contentinfo");
 
-    expect(within(footer).getByText(el.Footer.tagline)).toBeInTheDocument();
+    expect(
+      within(footer).getByText(
+        `© ${new Date().getFullYear()} ${el.Footer.copyright}`,
+      ),
+    ).toBeInTheDocument();
     expect(within(footer).getByText(el.Footer.builtWith)).toBeInTheDocument();
     expect(
-      within(footer).getByRole("link", { name: el.Footer.backToTop }),
-    ).toHaveAttribute("href", "#top");
+      within(footer).getByRole("link", {
+        name: el.Contact.opensInNewTab.replace(
+          "{{label}}",
+          el.Footer.sourceCode,
+        ),
+      }),
+    ).toHaveAttribute("href", siteConfig.repository);
   });
 });

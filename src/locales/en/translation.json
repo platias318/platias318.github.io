@@ -114,10 +114,8 @@
     "opensInNewTab": "{{label}} (opens in a new tab)"
   },
   "Footer": {
-    "tagline": "Full-Stack Software Engineer based in Greece.",
     "builtWith": "Built with React, TypeScript and Material UI.",
     "sourceCode": "Source on GitHub",
-    "backToTop": "Back to top",
     "copyright": "Konstantinos Platias"
   }
 }

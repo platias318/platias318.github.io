@@ -114,10 +114,8 @@
     "opensInNewTab": "{{label}} (ανοίγει σε νέα καρτέλα)"
   },
   "Footer": {
-    "tagline": "Full-Stack Software Engineer με έδρα την Ελλάδα.",
     "builtWith": "Φτιαγμένο με React, TypeScript και Material UI.",
     "sourceCode": "Πηγαίος κώδικας στο GitHub",
-    "backToTop": "Επιστροφή στην αρχή",
     "copyright": "Κωνσταντίνος Πλατιάς"
   }
 }
