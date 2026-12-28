@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { getProjectById } from "@/data/projects";
 import type { ProjectId } from "@/types/project.types";
 
+import { About } from "./components/About/About";
 import { Footer } from "./components/Footer/Footer";
 import { Header } from "./components/Header/Header";
 import { Hero } from "./components/Hero/Hero";
@@ -51,6 +52,7 @@ export const PortfolioPage = () => {
         <Hero onOpenProject={handleOpenProject} />
         <SelectedWork onOpenProject={handleOpenProject} />
         <MoreProjects onOpenProject={handleOpenProject} />
+        <About />
       </Box>
       <Footer />
       <ProjectDialog project={activeProject} onClose={handleCloseProject} />

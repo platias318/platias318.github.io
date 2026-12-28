@@ -30,7 +30,7 @@ describe("PortfolioPage", () => {
   beforeEach(resetLanguage);
   afterEach(resetLanguage);
 
-  it("renders the header, hero, projects, main landmark and footer", () => {
+  it("renders the header, hero, projects, about, main landmark and footer", () => {
     render(<PortfolioPage />);
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
@@ -43,6 +43,9 @@ describe("PortfolioPage", () => {
     expect(
       screen.getByRole("region", { name: en.MoreProjects.title }),
     ).toHaveAttribute("id", "more-projects");
+    expect(
+      screen.getByRole("region", { name: en.About.title }),
+    ).toHaveAttribute("id", "about");
     expect(
       screen.getByRole("main", { name: "Portfolio" }),
     ).toHaveAttribute("id", "main-content");
