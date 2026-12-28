@@ -28,12 +28,12 @@ Before committing a change, run `npm run lint`, `npm test` and `npm run build` a
 ## Repository map
 
 - `src/pages/Portfolio/PortfolioPage.tsx` — page order: Header → Hero → Selected Work → More Projects → About & Stack → CV → Contact → Footer, plus the project detail dialog.
-- `src/pages/Portfolio/components/<Name>/` — one folder per section or shared piece (`Hero`, `Header`, `About`, `Cv`, `Contact`, `Footer`, `SelectedWork`, `MoreProjects`, `ProjectDialog`, `BrandMark`). Each has `Name.tsx`, `Name.styles.ts`, `Name.test.tsx`; subcomponents get their own subfolder.
+- `src/pages/Portfolio/components/<Name>/` — one folder per section or shared piece (`Hero`, `Header`, `About`, `Cv`, `Contact`, `Footer`, `SelectedWork`, `MoreProjects`, `ProjectDialog`, `BrandMark`). Each has `Name.tsx` and `Name.styles.ts`; subcomponents get their own subfolder.
 - `src/data/projects.ts` — the 8 projects (`projects`, `featuredProjects`, `moreProjects`, `getProjectById`). `src/data/cv.ts` — CV content and the six skill groups reused by About and Skills.
 - `src/locales/en/translation.json`, `src/locales/el/translation.json` — all UI copy. `src/types/i18next.d.ts` types translation keys.
 - `src/config/site.ts` — name, initials, email, phone, GitHub, LinkedIn, CV path, repository. `toPublicUrl()` prefixes `BASE_URL`.
 - `src/theme/theme.ts` — palette, fonts, MUI component overrides (`SURFACES`, `FONT_FAMILY`, `MONO_FONT_FAMILY`).
-- `src/i18n/index.ts` — i18next init, language normalization, `portfolio-language` persistence, document `lang` / title / description / Open Graph / Twitter meta sync.
+- `src/i18n/index.ts` — i18next init, language normalization, `portfolio-language` persistence, document `lang` / title / description / Open Graph / Twitter meta sync. `src/i18n/usePortfolioTranslation.ts` returns `t`, `i18n` and the normalized `language` for localized components.
 - `public/` — `cv/Konstantinos-Platias-CV.pdf`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og-image.png`, `site.webmanifest`, `robots.txt`, `sitemap.xml`.
 - `index.html` — base meta tags, canonical URL, Open Graph / Twitter tags, Person JSON-LD.
 
@@ -73,8 +73,8 @@ Before committing a change, run `npm run lint`, `npm test` and `npm run build` a
 
 - Dialogs (`ProjectDialog`, `CvPreviewDialog`): MUI `Dialog` with `aria-labelledby` (often a visually hidden span), `aria-describedby`, an icon close button with `aria-label`, Escape/backdrop close, and focus restoration (MUI default). Only render heavy iframe content when open.
 - External links: `target="_blank"` + `rel="noopener noreferrer"`, and an accessible name that mentions the new tab where the visible text does not. Buttons that open UI use `type="button"`.
-- Tests live next to the code as `*.test.tsx`; query by role and accessible name (Testing Library), and cover both English and Greek copy for new UI. Tests reset the i18n language and clear `localStorage` in `beforeEach`/`afterEach`; `src/test/setup.ts` runs `cleanup()` after each test.
-- Adding a section usually means: component folder + test, locale keys in both languages, mount in `PortfolioPage.tsx`, and an assertion in `PortfolioPage.test.tsx`.
+- Tests are intentionally lean: content/config guards live in `src/config/site.test.ts`, `src/data/*.test.ts` and `src/i18n/*.test.ts`; UI behavior and accessibility are covered by the integration suite in `src/pages/Portfolio/PortfolioPage.test.tsx`. Query by role and accessible name (Testing Library); use `resetLanguage` and `requireProject` from `src/test/helpers.ts`, and clear `localStorage` in `beforeEach`/`afterEach` (`src/test/setup.ts` runs `cleanup()` after each test).
+- Adding a section usually means: component folder + locale keys in both languages, mount in `PortfolioPage.tsx`, and integration coverage in `PortfolioPage.test.tsx`; only add a separate test file when behavior cannot be covered there.
 
 ## Deployment and commits
 
