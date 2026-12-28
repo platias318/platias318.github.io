@@ -32,7 +32,8 @@
     "eyebrow": "Selected work",
     "title": "Featured projects",
     "description": "Four projects that show the range of what I build: production full-stack apps, applied LLM research, mobile engineering and game development.",
-    "featuredBadge": "Featured"
+    "featuredBadge": "Featured",
+    "openProject": "View details for {{project}}"
   },
   "MoreProjects": {
     "eyebrow": "More projects",

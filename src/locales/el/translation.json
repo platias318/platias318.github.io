@@ -32,7 +32,8 @@
     "eyebrow": "Επιλεγμένα έργα",
     "title": "Προβεβλημένα έργα",
     "description": "Τέσσερα έργα που δείχνουν το εύρος αυτών που φτιάχνω: production full-stack εφαρμογές, εφαρμοσμένη έρευνα σε LLMs, mobile engineering και game development.",
-    "featuredBadge": "Προβεβλημένο"
+    "featuredBadge": "Προβεβλημένο",
+    "openProject": "Λεπτομέρειες για το έργο {{project}}"
   },
   "MoreProjects": {
     "eyebrow": "Περισσότερα έργα",

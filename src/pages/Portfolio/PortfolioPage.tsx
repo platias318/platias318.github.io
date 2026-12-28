@@ -9,6 +9,7 @@ import { Footer } from "./components/Footer/Footer";
 import { Header } from "./components/Header/Header";
 import { Hero } from "./components/Hero/Hero";
 import { ProjectDialog } from "./components/ProjectDialog/ProjectDialog";
+import { SelectedWork } from "./components/SelectedWork/SelectedWork";
 import { portfolioPageStyles } from "./PortfolioPage.styles";
 
 export const PortfolioPage = () => {
@@ -47,6 +48,7 @@ export const PortfolioPage = () => {
         sx={portfolioPageStyles.main}
       >
         <Hero onOpenProject={handleOpenProject} />
+        <SelectedWork onOpenProject={handleOpenProject} />
       </Box>
       <Footer />
       <ProjectDialog project={activeProject} onClose={handleCloseProject} />

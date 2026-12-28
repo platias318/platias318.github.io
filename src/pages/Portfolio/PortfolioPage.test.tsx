@@ -30,13 +30,16 @@ describe("PortfolioPage", () => {
   beforeEach(resetLanguage);
   afterEach(resetLanguage);
 
-  it("renders the header, hero, main landmark and footer", () => {
+  it("renders the header, hero, selected work, main landmark and footer", () => {
     render(<PortfolioPage />);
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 1, name: en.Hero.headline }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: en.Work.title }),
+    ).toHaveAttribute("id", "work");
     expect(
       screen.getByRole("main", { name: "Portfolio" }),
     ).toHaveAttribute("id", "main-content");
@@ -87,6 +90,41 @@ describe("PortfolioPage", () => {
     await user.click(
       within(dialog).getByRole("button", { name: en.Project.closeDialog }),
     );
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: dialogName }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  it("opens project details from a selected work card", async () => {
+    const user = userEvent.setup();
+    const thesis = requireProject("llm-bdd-thesis");
+
+    render(<PortfolioPage />);
+
+    const work = screen.getByRole("region", { name: en.Work.title });
+
+    await user.click(
+      within(work).getByRole("button", {
+        name: en.Work.openProject.replace("{{project}}", thesis.name.en),
+      }),
+    );
+
+    const dialogName = en.Project.dialogLabel.replace(
+      "{{project}}",
+      thesis.name.en,
+    );
+    const dialog = await screen.findByRole("dialog", {
+      name: dialogName,
+    });
+
+    expect(
+      within(dialog).getByText(thesis.text.en.summary),
+    ).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
 
     await waitFor(() => {
       expect(
