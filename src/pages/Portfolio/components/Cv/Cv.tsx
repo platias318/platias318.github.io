@@ -1,5 +1,6 @@
 import DownloadRounded from "@mui/icons-material/DownloadRounded";
 import LaunchRounded from "@mui/icons-material/LaunchRounded";
+import VisibilityRounded from "@mui/icons-material/VisibilityRounded";
 import { Box, Button, Container, Tab, Tabs, Typography } from "@mui/material";
 import { type ComponentType, type SyntheticEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,6 +9,7 @@ import { siteConfig, toPublicUrl } from "@/config/site";
 import type { CvTabId } from "@/types/cv.types";
 
 import { cvStyles } from "./Cv.styles";
+import { CvPreviewDialog } from "./CvPreviewDialog/CvPreviewDialog";
 import { AdditionalPanel } from "./panels/AdditionalPanel/AdditionalPanel";
 import { EducationPanel } from "./panels/EducationPanel/EducationPanel";
 import { ExperiencePanel } from "./panels/ExperiencePanel/ExperiencePanel";
@@ -33,11 +35,20 @@ const CV_PANELS: Record<CvTabId, ComponentType> = {
 export const Cv = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<CvTabId>("overview");
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const ActivePanel = CV_PANELS[activeTab];
   const cvHref = toPublicUrl(siteConfig.cv.path);
 
   const handleTabChange = (_event: SyntheticEvent, value: CvTabId) => {
     setActiveTab(value);
+  };
+
+  const handleOpenPreview = () => {
+    setIsPreviewOpen(true);
+  };
+
+  const handleClosePreview = () => {
+    setIsPreviewOpen(false);
   };
 
   return (
@@ -88,11 +99,19 @@ export const Cv = () => {
                 {t("CV.downloadPdf")}
               </Button>
               <Button
+                type="button"
+                onClick={handleOpenPreview}
+                variant="outlined"
+                startIcon={<VisibilityRounded />}
+                sx={cvStyles.previewButton}
+              >
+                {t("CV.previewPdf")}
+              </Button>
+              <Button
                 component="a"
                 href={cvHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="outlined"
                 endIcon={<LaunchRounded />}
                 sx={cvStyles.openButton}
               >
@@ -134,6 +153,7 @@ export const Cv = () => {
           </Box>
         </Box>
       </Container>
+      <CvPreviewDialog open={isPreviewOpen} onClose={handleClosePreview} />
     </Box>
   );
 };

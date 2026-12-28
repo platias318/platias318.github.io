@@ -13,6 +13,7 @@ interface ICvStyles {
   description: SxProps<Theme>;
   actions: SxProps<Theme>;
   downloadButton: SxProps<Theme>;
+  previewButton: SxProps<Theme>;
   openButton: SxProps<Theme>;
   panel: SxProps<Theme>;
   tabs: SxProps<Theme>;
@@ -61,7 +62,7 @@ export const cvStyles: ICvStyles = {
     display: "flex",
     flexDirection: "column",
     gap: 2.25,
-    maxWidth: 560,
+    maxWidth: 580,
     justifySelf: { md: "end" },
   },
   description: {
@@ -76,25 +77,41 @@ export const cvStyles: ICvStyles = {
     width: { xs: "100%", sm: "auto" },
   },
   downloadButton: (theme: Theme) => ({
-    minHeight: 44,
+    minHeight: 46,
     px: 2.25,
     fontSize: "0.92rem",
     width: { xs: "100%", sm: "auto" },
     boxShadow: `0 10px 24px ${alpha(theme.palette.primary.main, 0.14)}`,
   }),
-  openButton: (theme: Theme) => ({
-    minHeight: 44,
+  previewButton: (theme: Theme) => ({
+    minHeight: 46,
     px: 2.25,
     fontSize: "0.92rem",
     width: { xs: "100%", sm: "auto" },
     color: theme.palette.text.primary,
     borderColor: alpha(theme.palette.secondary.main, 0.28),
-    "& .MuiButton-endIcon": {
-      ml: 1,
+    "& .MuiButton-startIcon": {
+      mr: 1,
       color: theme.palette.secondary.main,
     },
     "&:hover": {
       borderColor: alpha(theme.palette.secondary.main, 0.65),
+      backgroundColor: alpha(theme.palette.secondary.main, 0.07),
+    },
+  }),
+  openButton: (theme: Theme) => ({
+    minHeight: 46,
+    px: { xs: 2.25, sm: 1.25 },
+    fontSize: "0.9rem",
+    fontWeight: 500,
+    width: { xs: "100%", sm: "auto" },
+    color: theme.palette.text.secondary,
+    "& .MuiButton-endIcon": {
+      ml: 0.75,
+      color: theme.palette.secondary.main,
+    },
+    "&:hover": {
+      color: theme.palette.text.primary,
       backgroundColor: alpha(theme.palette.secondary.main, 0.07),
     },
   }),

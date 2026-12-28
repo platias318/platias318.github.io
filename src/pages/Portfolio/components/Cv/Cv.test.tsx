@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
@@ -42,6 +42,12 @@ describe("Cv", () => {
       }),
     ).toBeInTheDocument();
     expect(within(region).getByText(en.CV.description)).toBeInTheDocument();
+
+    const previewButton = within(region).getByRole("button", {
+      name: en.CV.previewPdf,
+    });
+
+    expect(previewButton).toHaveAttribute("type", "button");
 
     const downloadLink = within(region).getByRole("link", {
       name: en.CV.downloadPdf,
@@ -107,6 +113,63 @@ describe("Cv", () => {
       expect(within(panel).getByText(label)).toBeInTheDocument();
       expect(within(panel).getByText(value)).toBeInTheDocument();
     }
+  });
+
+  it("opens the PDF preview dialog from the header and closes it again", async () => {
+    const user = userEvent.setup();
+
+    render(<Cv />);
+
+    const region = screen.getByRole("region", { name: en.CV.title });
+    const previewButton = within(region).getByRole("button", {
+      name: en.CV.previewPdf,
+    });
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    await user.click(previewButton);
+
+    const dialog = await screen.findByRole("dialog", {
+      name: en.CV.pdfDialogTitle,
+    });
+
+    expect(within(dialog).getByTitle(en.CV.pdfIframeTitle)).toHaveAttribute(
+      "src",
+      cvHref,
+    );
+    expect(
+      within(dialog).getByRole("link", { name: en.CV.downloadPdf }),
+    ).toHaveAttribute("href", cvHref);
+    expect(
+      within(dialog).getByRole("link", { name: en.CV.openInNewTab }),
+    ).toHaveAttribute("href", cvHref);
+
+    await user.click(
+      within(dialog).getByRole("button", { name: en.CV.closePreview }),
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: en.CV.pdfDialogTitle }),
+      ).not.toBeInTheDocument();
+    });
+    await waitFor(() => {
+      expect(previewButton).toHaveFocus();
+    });
+
+    await user.click(previewButton);
+
+    expect(
+      await screen.findByRole("dialog", { name: en.CV.pdfDialogTitle }),
+    ).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: en.CV.pdfDialogTitle }),
+      ).not.toBeInTheDocument();
+    });
   });
 
   it("switches between the experience, education, skills and additional tabs", async () => {
@@ -270,6 +333,9 @@ describe("Cv", () => {
       within(region).getByRole("heading", { level: 2, name: el.CV.title }),
     ).toBeInTheDocument();
     expect(within(region).getByText(el.CV.description)).toBeInTheDocument();
+    expect(
+      within(region).getByRole("button", { name: el.CV.previewPdf }),
+    ).toBeInTheDocument();
     expect(
       within(region).getByRole("link", { name: el.CV.downloadPdf }),
     ).toHaveAttribute("href", cvHref);

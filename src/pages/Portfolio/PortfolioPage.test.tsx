@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { siteConfig, toPublicUrl } from "@/config/site";
 import { getProjectById } from "@/data/projects";
 import i18n, { LANGUAGE_STORAGE_KEY } from "@/i18n";
 import en from "@/locales/en/translation.json";
@@ -138,6 +139,35 @@ describe("PortfolioPage", () => {
     await waitFor(() => {
       expect(
         screen.queryByRole("dialog", { name: dialogName }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  it("opens the CV PDF preview from the CV section and closes it with Escape", async () => {
+    const user = userEvent.setup();
+
+    render(<PortfolioPage />);
+
+    const cv = screen.getByRole("region", { name: en.CV.title });
+
+    await user.click(
+      within(cv).getByRole("button", { name: en.CV.previewPdf }),
+    );
+
+    const dialog = await screen.findByRole("dialog", {
+      name: en.CV.pdfDialogTitle,
+    });
+
+    expect(within(dialog).getByTitle(en.CV.pdfIframeTitle)).toHaveAttribute(
+      "src",
+      toPublicUrl(siteConfig.cv.path),
+    );
+
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: en.CV.pdfDialogTitle }),
       ).not.toBeInTheDocument();
     });
   });
