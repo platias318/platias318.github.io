@@ -53,7 +53,7 @@
   },
   "About": {
     "eyebrow": "About",
-    "title": "From requirements to release.",
+    "title": "Who I am and how I work.",
     "paragraphs": [
       "I'm Konstantinos Platias, a Full-Stack Software Engineer based in Greece. I studied Computer Science at Athens University of Economics and Business, graduating with 8.9/10, and worked as a Software Engineer Intern at TeamViewer from December 2024 to December 2025.",
       "My work sits between front end and back end: React and TypeScript interfaces on one side, Node.js, Express and PostgreSQL on the other. I care about readable code, tested behaviour and interfaces that respect the people using them.",

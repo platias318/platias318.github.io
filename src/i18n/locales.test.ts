@@ -69,7 +69,7 @@ describe("Greek UI copy", () => {
     expect(el.Hero.intro).toContain("C++/WebAssembly backend");
     expect(el.Hero.intro).not.toContain("backend logic");
 
-    expect(el.About.title).toBe("Από τις απαιτήσεις στο release.");
+    expect(el.About.title).toBe("Ποιος είμαι και πώς δουλεύω.");
     expect(el.About.paragraphs[1]).toContain("interfaces");
     expect(el.About.paragraphs[1]).toContain("tested behaviour");
     expect(el.About.paragraphs[1]).toContain("users");

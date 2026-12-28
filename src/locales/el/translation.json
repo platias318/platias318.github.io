@@ -53,7 +53,7 @@
   },
   "About": {
     "eyebrow": "Σχετικά",
-    "title": "Από τις απαιτήσεις στο release.",
+    "title": "Ποιος είμαι και πώς δουλεύω.",
     "paragraphs": [
       "Είμαι ο Κωνσταντίνος Πλατιάς, Full-Stack Software Engineer με έδρα την Ελλάδα. Σπούδασα Πληροφορική στο Οικονομικό Πανεπιστήμιο Αθηνών και αποφοίτησα με 8.9/10, ενώ εργάστηκα ως Software Engineer Intern στην TeamViewer από τον Δεκέμβριο του 2024 έως τον Δεκέμβριο του 2025.",
       "Η δουλειά μου βρίσκεται ανάμεσα στο front end και το back end: interfaces σε React και TypeScript από τη μία, Node.js, Express και PostgreSQL από την άλλη. Νοιάζομαι για τον ευανάγνωστο κώδικα, το tested behaviour και interfaces που σέβονται τους users.",
