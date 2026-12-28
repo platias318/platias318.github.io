@@ -84,7 +84,7 @@ describe("Greek UI copy", () => {
     expect(el.Work.featuredBadge).toBe("Προβεβλημένο");
     expect(el.About.stackTitle).toBe("Τεχνολογίες & εργαλεία");
     expect(el.Project.highlightsLabel).toBe("Κύρια σημεία");
-    expect(el.CV.eyebrow).toBe("Βιογραφικό σημείωμα");
+    expect(el.CV.eyebrow).toBe("Βιογραφικό");
     expect(el.CV.tabs).toEqual({
       overview: "Επισκόπηση",
       experience: "Εμπειρία",
