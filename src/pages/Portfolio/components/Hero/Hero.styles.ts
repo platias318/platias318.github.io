@@ -20,36 +20,10 @@ interface IHeroStyles {
 
 export const heroStyles: IHeroStyles = {
   section: (theme: Theme) => ({
-    position: "relative",
-    overflow: "hidden",
     borderBottom: `1px solid ${theme.palette.divider}`,
-    background: `radial-gradient(circle at 82% 22%, ${alpha(theme.palette.secondary.main, 0.11)} 0%, transparent 38%), radial-gradient(circle at 4% 88%, ${alpha(theme.palette.primary.main, 0.08)} 0%, transparent 34%), linear-gradient(180deg, ${SURFACES.ink950} 0%, #091120 55%, ${SURFACES.ink950} 100%)`,
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      inset: 0,
-      pointerEvents: "none",
-      backgroundImage: `linear-gradient(${alpha(theme.palette.secondary.main, 0.07)} 1px, transparent 1px), linear-gradient(90deg, ${alpha(theme.palette.secondary.main, 0.07)} 1px, transparent 1px)`,
-      backgroundSize: { xs: "28px 28px", md: "42px 42px" },
-      maskImage:
-        "radial-gradient(ellipse 88% 96% at 62% 36%, #000 18%, transparent 78%)",
-      WebkitMaskImage:
-        "radial-gradient(ellipse 88% 96% at 62% 36%, #000 18%, transparent 78%)",
-    },
-    "&::after": {
-      content: '""',
-      position: "absolute",
-      insetInline: 0,
-      bottom: 0,
-      height: "1px",
-      background: `linear-gradient(90deg, transparent 0%, ${alpha(theme.palette.primary.main, 0.55)} 22%, transparent 45%, transparent 58%, ${alpha(theme.palette.secondary.main, 0.55)} 82%, transparent 100%)`,
-      opacity: 0.7,
-      pointerEvents: "none",
-    },
+    backgroundColor: SURFACES.ink950,
   }),
   container: {
-    position: "relative",
-    zIndex: 1,
     px: { xs: 2, sm: 3, md: 4 },
     pt: { xs: 6, sm: 7, md: 9, lg: 10 },
     pb: { xs: 6, sm: 7, md: 8, lg: 9 },
@@ -76,8 +50,7 @@ export const heroStyles: IHeroStyles = {
     width: 34,
     height: "1px",
     flexShrink: 0,
-    background: `linear-gradient(90deg, ${theme.palette.primary.main} 0%, ${alpha(theme.palette.primary.main, 0.2)} 100%)`,
-    boxShadow: `0 0 12px ${alpha(theme.palette.primary.main, 0.45)}`,
+    backgroundColor: theme.palette.primary.main,
   }),
   eyebrow: {
     color: "secondary.main",
@@ -117,7 +90,6 @@ export const heroStyles: IHeroStyles = {
     minHeight: 48,
     px: 2.75,
     fontSize: "0.95rem",
-    boxShadow: `0 12px 30px ${alpha(theme.palette.primary.main, 0.22)}`,
     "& .MuiButton-endIcon": {
       ml: 1,
       transition: "transform 180ms ease",
@@ -125,6 +97,12 @@ export const heroStyles: IHeroStyles = {
     "&:hover .MuiButton-endIcon": {
       transform: "translateX(3px)",
     },
+    "@media (prefers-reduced-motion: reduce)": {
+      "&:hover .MuiButton-endIcon": {
+        transform: "none",
+      },
+    },
+    boxShadow: `0 10px 24px ${alpha(theme.palette.primary.main, 0.16)}`,
   }),
   secondaryAction: (theme: Theme) => ({
     minHeight: 48,

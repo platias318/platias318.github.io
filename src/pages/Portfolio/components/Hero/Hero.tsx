@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import type { ProjectId } from "@/types/project.types";
 
+import { FeaturedProjectsPanel } from "./FeaturedProjectsPanel/FeaturedProjectsPanel";
 import { heroStyles } from "./Hero.styles";
-import { ProjectTopology } from "./ProjectTopology/ProjectTopology";
 
 interface IHeroProps {
   onOpenProject: (projectId: ProjectId) => void;
@@ -93,7 +93,7 @@ export const Hero = ({ onOpenProject }: IHeroProps) => {
             </Typography>
           </Box>
 
-          <ProjectTopology onOpenProject={onOpenProject} />
+          <FeaturedProjectsPanel onOpenProject={onOpenProject} />
         </Box>
       </Container>
     </Box>

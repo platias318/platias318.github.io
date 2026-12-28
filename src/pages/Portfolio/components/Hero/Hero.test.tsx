@@ -42,21 +42,19 @@ describe("Hero", () => {
     expect(
       within(region).getByRole("heading", {
         level: 2,
-        name: en.Hero.topologyTitle,
+        name: en.Hero.featuredTitle,
       }),
     ).toBeInTheDocument();
     expect(
-      within(region).getByText(en.Hero.topologyCaption),
+      within(region).getByText(en.Hero.featuredHint),
     ).toBeInTheDocument();
-    expect(within(region).getByText(en.Hero.topologyHint)).toBeInTheDocument();
-    expect(within(region).getByText(en.Hero.topologyCenter)).toBeInTheDocument();
 
     const buttons = within(region).getAllByRole("button");
 
     expect(buttons).toHaveLength(featuredProjects.length);
     expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual(
       featuredProjects.map((project) =>
-        en.Hero.topologyOpenProject.replace("{{project}}", project.name.en),
+        en.Hero.featuredOpenProject.replace("{{project}}", project.name.en),
       ),
     );
 
@@ -67,7 +65,7 @@ describe("Hero", () => {
     }
   });
 
-  it("opens the selected project from a topology node", async () => {
+  it("opens the selected project from the featured projects panel", async () => {
     const user = userEvent.setup();
     const onOpenProject = vi.fn();
     const thesis = featuredProjects[1];
@@ -76,7 +74,7 @@ describe("Hero", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: en.Hero.topologyOpenProject.replace(
+        name: en.Hero.featuredOpenProject.replace(
           "{{project}}",
           thesis.name.en,
         ),
@@ -87,7 +85,7 @@ describe("Hero", () => {
     expect(onOpenProject).toHaveBeenCalledWith(thesis.id);
   });
 
-  it("renders the Greek hero and topology labels", async () => {
+  it("renders the Greek hero and featured project labels", async () => {
     await i18n.changeLanguage("el");
     render(<Hero onOpenProject={vi.fn()} />);
 
@@ -107,13 +105,19 @@ describe("Hero", () => {
     expect(
       within(region).getByRole("link", { name: el.Hero.getInTouch }),
     ).toBeInTheDocument();
-    expect(within(region).getByText(el.Hero.topologyTitle)).toBeInTheDocument();
+    expect(
+      within(region).getByRole("heading", {
+        level: 2,
+        name: el.Hero.featuredTitle,
+      }),
+    ).toBeInTheDocument();
+    expect(within(region).getByText(el.Hero.featuredHint)).toBeInTheDocument();
 
     const buttons = within(region).getAllByRole("button");
 
     expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual(
       featuredProjects.map((project) =>
-        el.Hero.topologyOpenProject.replace("{{project}}", project.name.el),
+        el.Hero.featuredOpenProject.replace("{{project}}", project.name.el),
       ),
     );
 

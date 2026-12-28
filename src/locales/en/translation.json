@@ -24,11 +24,9 @@
     "intro": "Full-Stack Software Engineer with over a year at TeamViewer, building React and TypeScript features and supporting C++ logic for a web-based remote connectivity client. I also design and ship my own products — from REST APIs and PostgreSQL data models to polished Material UI front ends.",
     "viewWork": "View selected work",
     "getInTouch": "Get in touch",
-    "topologyTitle": "Project topology",
-    "topologyCaption": "Four featured projects, one connected body of work.",
-    "topologyHint": "Select a project node to open its details.",
-    "topologyOpenProject": "Open details for {{project}}",
-    "topologyCenter": "KP"
+    "featuredTitle": "Featured projects",
+    "featuredHint": "Select a project to view details.",
+    "featuredOpenProject": "Open details for {{project}}"
   },
   "Work": {
     "eyebrow": "Selected work",

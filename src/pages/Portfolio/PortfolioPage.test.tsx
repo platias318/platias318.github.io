@@ -57,18 +57,18 @@ describe("PortfolioPage", () => {
     );
   });
 
-  it("opens project details from the hero topology and closes them", async () => {
+  it("opens project details from the hero featured projects and closes them", async () => {
     const user = userEvent.setup();
 
     render(<PortfolioPage />);
 
-    const topology = screen.getByRole("group", {
-      name: en.Hero.topologyTitle,
+    const featured = screen.getByRole("group", {
+      name: en.Hero.featuredTitle,
     });
 
     await user.click(
-      within(topology).getByRole("button", {
-        name: en.Hero.topologyOpenProject.replace("{{project}}", "Job Trackr"),
+      within(featured).getByRole("button", {
+        name: en.Hero.featuredOpenProject.replace("{{project}}", "Job Trackr"),
       }),
     );
 

@@ -24,11 +24,9 @@
     "intro": "Full-Stack Software Engineer με πάνω από έναν χρόνο προϋπηρεσίας δουλεύοντας στην TeamViewer, όπου ανέπτυξα features σε React και TypeScript frontend και υποστήριξα C++ logic για τον web remote connectivity client. Σχεδιάζω και υλοποιώ τις δικές μου web εφαρμογές — από REST APIs και μοντέλα δεδομένων σε PostgreSQL μέχρι front ends με διάφορες βιβλιοθήκες UI.",
     "viewWork": "Δείτε επιλεγμένα έργα",
     "getInTouch": "Επικοινωνήστε μαζί μου",
-    "topologyTitle": "Τοπολογία έργων",
-    "topologyCaption": "Τέσσερα επιλεγμένα έργα, μια ενιαία διαδρομή.",
-    "topologyHint": "Επιλέξτε ένα έργο για να δείτε λεπτομέρειες.",
-    "topologyOpenProject": "Άνοιγμα λεπτομερειών για το έργο {{project}}",
-    "topologyCenter": "KP"
+    "featuredTitle": "Προβεβλημένα έργα",
+    "featuredHint": "Επιλέξτε ένα έργο για λεπτομέρειες.",
+    "featuredOpenProject": "Άνοιγμα λεπτομερειών για το έργο {{project}}"
   },
   "Work": {
     "eyebrow": "Επιλεγμένα έργα",
