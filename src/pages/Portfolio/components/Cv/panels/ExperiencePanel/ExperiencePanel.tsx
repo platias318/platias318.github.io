@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Link, Typography } from "@mui/material";
 
 import { cvExperience } from "@/data/cv";
 import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
@@ -28,7 +28,18 @@ export const ExperiencePanel = () => {
                 variant="h4"
                 sx={experiencePanelStyles.company}
               >
-                {entry.company}
+                <Link
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  color="inherit"
+                  underline="always"
+                  aria-label={t("Contact.opensInNewTab", {
+                    label: entry.company,
+                  })}
+                >
+                  {entry.company}
+                </Link>
               </Typography>
               <Typography
                 component="p"

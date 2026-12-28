@@ -16,6 +16,7 @@ export const cvExperience: readonly ICvExperience[] = [
   {
     id: "teamviewer-intern",
     company: "TeamViewer",
+    url: "https://www.teamviewer.com",
     role: {
       en: "Software Engineer Intern",
       el: "Software Engineer Intern",
@@ -48,6 +49,7 @@ export const cvExperience: readonly ICvExperience[] = [
 export const cvEducation: readonly ICvEducation[] = [
   {
     id: "aueb-bsc",
+    url: "https://www.aueb.gr",
     institution: {
       en: "Athens University of Economics and Business (AUEB)",
       el: "Οικονομικό Πανεπιστήμιο Αθηνών (ΟΠΑ)",

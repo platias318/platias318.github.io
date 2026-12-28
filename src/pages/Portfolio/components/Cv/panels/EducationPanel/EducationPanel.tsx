@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Link, Typography } from "@mui/material";
 
 import { cvEducation } from "@/data/cv";
 import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
@@ -28,7 +28,18 @@ export const EducationPanel = () => {
                 variant="h4"
                 sx={educationPanelStyles.institution}
               >
-                {entry.institution[language]}
+                <Link
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  color="inherit"
+                  underline="always"
+                  aria-label={t("Contact.opensInNewTab", {
+                    label: entry.institution[language],
+                  })}
+                >
+                  {entry.institution[language]}
+                </Link>
               </Typography>
               <Typography
                 component="p"

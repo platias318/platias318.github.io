@@ -10,6 +10,7 @@ export type CvTabId =
 export interface ICvExperience {
   id: string;
   company: string;
+  url: string;
   role: Localized<string>;
   period: Localized<string>;
   highlights: Localized<readonly string[]>;
@@ -18,6 +19,7 @@ export interface ICvExperience {
 export interface ICvEducation {
   id: string;
   institution: Localized<string>;
+  url: string;
   degree: Localized<string>;
   period: Localized<string>;
   grade: Localized<string>;
