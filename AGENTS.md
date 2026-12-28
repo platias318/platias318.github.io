@@ -52,7 +52,7 @@ Before committing a change, run `npm run lint`, `npm test` and `npm run build` a
 - **CV:** web CV data lives in `src/data/cv.ts`; the original PDF at `public/cv/Konstantinos-Platias-CV.pdf` is hosted **unchanged** — never regenerate or edit it.
 - **Phone number:** `+30 698 226 2680` appears only inside CV content, never as a standalone contact button or in Contact/Footer/JSON-LD.
 - **Contact:** email `platiaskostas318@gmail.com`, LinkedIn `https://www.linkedin.com/in/konstantinos-platias-310a65252/`, GitHub `https://github.com/platias318`. Read them from `siteConfig`.
-- **Hero facts:** the hero mentions React/TypeScript features and `C++ logic` for the `web remote connectivity client` — not backend C++.
+- **Hero facts:** the hero mentions a React/TypeScript/Redux frontend with a C++/WebAssembly backend for the web remote connectivity application.
 
 ## Internationalization
 

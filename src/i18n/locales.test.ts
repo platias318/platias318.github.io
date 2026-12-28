@@ -65,8 +65,8 @@ describe("Greek UI copy", () => {
     expect(el.Hero.headline).toBe(
       "Χτίζω full-stack εφαρμογές από το interface μέχρι το data layer.",
     );
-    expect(el.Hero.intro).toContain("web remote connectivity client");
-    expect(el.Hero.intro).toContain("C++ logic");
+    expect(el.Hero.intro).toContain("web remote connectivity");
+    expect(el.Hero.intro).toContain("C++/WebAssembly backend");
     expect(el.Hero.intro).not.toContain("backend logic");
 
     expect(el.About.title).toBe("Από τις απαιτήσεις στο release.");

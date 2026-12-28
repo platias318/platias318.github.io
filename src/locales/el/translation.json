@@ -21,7 +21,7 @@
   "Hero": {
     "eyebrow": "Full-Stack Software Engineer",
     "headline": "Χτίζω full-stack εφαρμογές από το interface μέχρι το data layer.",
-    "intro": "Full-Stack Software Engineer με πάνω από έναν χρόνο προϋπηρεσίας δουλεύοντας στην TeamViewer, όπου ανέπτυξα features σε React και TypeScript frontend και υποστήριξα C++ logic για τον web remote connectivity client. Σχεδιάζω και υλοποιώ τις δικές μου web εφαρμογές — από REST APIs και μοντέλα δεδομένων σε PostgreSQL μέχρι front ends με διάφορες βιβλιοθήκες UI.",
+    "intro": "Full-Stack Software Engineer με πάνω από έναν χρόνο επαγγελματικής εμπειρίας στην TeamViewer, όπου δούλεψα στην web remote connectivity εφαρμογή, αναπτύσσοντας features σε React/TypeScript/Redux frontend με C++/WebAssembly backend. Δημιουργώ επίσης δικά μου websites και projects — από REST APIs και μοντέλα δεδομένων σε PostgreSQL μέχρι front ends με Material UI.",
     "viewWork": "Δείτε επιλεγμένα έργα",
     "getInTouch": "Επικοινωνήστε μαζί μου",
     "featuredTitle": "Προβεβλημένα έργα",
