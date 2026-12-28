@@ -42,26 +42,63 @@ describe("i18n", () => {
     );
   });
 
-  it("keeps the document language, title and description in sync", async () => {
+  it("keeps the document language, title, description and social meta in sync", async () => {
     await i18nReady;
 
-    const description = document.createElement("meta");
-    description.setAttribute("name", "description");
-    document.head.append(description);
+    const createMeta = (attribute: "name" | "property", value: string) => {
+      const meta = document.createElement("meta");
+      meta.setAttribute(attribute, value);
+      document.head.append(meta);
+      return meta;
+    };
+    const description = createMeta("name", "description");
+    const ogTitle = createMeta("property", "og:title");
+    const ogDescription = createMeta("property", "og:description");
+    const ogLocale = createMeta("property", "og:locale");
+    const ogLocaleAlternate = createMeta("property", "og:locale:alternate");
+    const twitterTitle = createMeta("name", "twitter:title");
+    const twitterDescription = createMeta("name", "twitter:description");
+    const metas = [
+      description,
+      ogTitle,
+      ogDescription,
+      ogLocale,
+      ogLocaleAlternate,
+      twitterTitle,
+      twitterDescription,
+    ];
 
     await i18n.changeLanguage("el");
 
     expect(document.documentElement.lang).toBe("el");
     expect(document.title).toBe(el.Meta.title);
     expect(description).toHaveAttribute("content", el.Meta.description);
+    expect(ogTitle).toHaveAttribute("content", el.Meta.title);
+    expect(ogDescription).toHaveAttribute("content", el.Meta.description);
+    expect(ogLocale).toHaveAttribute("content", "el_GR");
+    expect(ogLocaleAlternate).toHaveAttribute("content", "en_US");
+    expect(twitterTitle).toHaveAttribute("content", el.Meta.title);
+    expect(twitterDescription).toHaveAttribute(
+      "content",
+      el.Meta.description,
+    );
 
     await i18n.changeLanguage("en");
 
     expect(document.documentElement.lang).toBe("en");
     expect(document.title).toBe(en.Meta.title);
     expect(description).toHaveAttribute("content", en.Meta.description);
+    expect(ogTitle).toHaveAttribute("content", en.Meta.title);
+    expect(ogDescription).toHaveAttribute("content", en.Meta.description);
+    expect(ogLocale).toHaveAttribute("content", "en_US");
+    expect(ogLocaleAlternate).toHaveAttribute("content", "el_GR");
+    expect(twitterTitle).toHaveAttribute("content", en.Meta.title);
+    expect(twitterDescription).toHaveAttribute(
+      "content",
+      en.Meta.description,
+    );
 
-    description.remove();
+    metas.forEach((meta) => meta.remove());
   });
 
   it("persists the selected language in localStorage", async () => {
