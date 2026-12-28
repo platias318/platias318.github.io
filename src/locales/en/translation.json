@@ -45,6 +45,8 @@
     "stackLabel": "Stack",
     "highlightsLabel": "Highlights",
     "viewOnGithub": "View on GitHub",
+    "readPdf": "Read PDF",
+    "downloadPdf": "Download PDF",
     "liveDemo": "Live demo",
     "openGithub": "Open {{project}} on GitHub in a new tab",
     "openLiveDemo": "Open the live demo of {{project}} in a new tab",

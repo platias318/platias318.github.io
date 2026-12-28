@@ -77,6 +77,10 @@ export const projects = [
     links: {
       github:
         "https://github.com/platias318/Thesis-Utilization-of-LLMs-for-the-Development-of-Automated-Software-Acceptance-Testing",
+      pdf: {
+        en: "thesis/Platias-Thesis-EN.pdf",
+        el: "thesis/Platias-Thesis-EL.pdf",
+      },
     },
     text: {
       en: {

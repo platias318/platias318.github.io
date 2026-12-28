@@ -1,4 +1,5 @@
 import CloseRounded from "@mui/icons-material/CloseRounded";
+import DownloadRounded from "@mui/icons-material/DownloadRounded";
 import GitHub from "@mui/icons-material/GitHub";
 import LaunchRounded from "@mui/icons-material/LaunchRounded";
 import {
@@ -10,6 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 
+import { toPublicUrl } from "@/config/site";
 import { usePortfolioTranslation } from "@/i18n/usePortfolioTranslation";
 import type { IProject } from "@/types/project.types";
 
@@ -162,6 +164,35 @@ export const ProjectDialog = ({ project, onClose }: IProjectDialogProps) => {
             >
               {t("Project.viewOnGithub")}
             </Button>
+            {project.links.pdf ? (
+              <>
+                <Button
+                  component="a"
+                  href={toPublicUrl(project.links.pdf[language])}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outlined"
+                  endIcon={<LaunchRounded />}
+                  aria-label={t("Contact.opensInNewTab", {
+                    label: t("Project.readPdf"),
+                  })}
+                  sx={projectDialogStyles.actionButton}
+                >
+                  {t("Project.readPdf")}
+                </Button>
+                <Button
+                  component="a"
+                  href={toPublicUrl(project.links.pdf[language])}
+                  download
+                  variant="contained"
+                  color="primary"
+                  startIcon={<DownloadRounded />}
+                  sx={projectDialogStyles.liveButton}
+                >
+                  {t("Project.downloadPdf")}
+                </Button>
+              </>
+            ) : null}
             {project.links.live ? (
               <Button
                 component="a"

@@ -45,6 +45,8 @@
     "stackLabel": "Τεχνολογίες",
     "highlightsLabel": "Κύρια σημεία",
     "viewOnGithub": "Προβολή στο GitHub",
+    "readPdf": "Ανάγνωση PDF",
+    "downloadPdf": "Λήψη PDF",
     "liveDemo": "Live demo",
     "openGithub": "Άνοιγμα του έργου {{project}} στο GitHub σε νέα καρτέλα",
     "openLiveDemo": "Άνοιγμα του live demo του έργου {{project}} σε νέα καρτέλα",

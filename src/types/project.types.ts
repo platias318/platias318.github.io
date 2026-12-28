@@ -15,6 +15,7 @@ export type ProjectTier = "featured" | "more";
 export interface IProjectLinks {
   github: string;
   live?: string;
+  pdf?: Localized<string>;
 }
 
 export interface IProjectText {
